@@ -1,18 +1,30 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import { useFonts } from 'expo-font'
+import { Slot } from 'expo-router'
+import { StatusBar } from 'expo-status-bar'
+import { Platform, View } from 'react-native'
+import { globalStyles } from '../../styles/global-styles'
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
+import { NavigationBar } from 'expo-navigation-bar'
 
-SplashScreen.preventAutoHideAsync();
+const isAndroid = Platform.OS === 'android';
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+
+const RootLayout = () => {
+
+  const [loaded] = useFonts({
+    Lato : require('../../assets/fonts/Lato-Regular.ttf')
+  })
+
+  if (!loaded){
+    return null
+  }
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
-  );
+    <View style={globalStyles.background}>
+      <Slot/>
+      <StatusBar style='light'></StatusBar>
+      {isAndroid ? <NavigationBar style="auto" /> : null}
+    </View>
+  )
 }
+
+export default RootLayout  

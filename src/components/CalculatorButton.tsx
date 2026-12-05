@@ -1,0 +1,38 @@
+import { Colors } from '@/constants/Colors';
+import * as Haptics from 'expo-haptics';
+import { Pressable, Text } from 'react-native';
+import { globalStyles } from '../../styles/global-styles';
+
+
+interface Props {
+    label: string;
+    color?: string;
+    blackText?: boolean;
+    onPress: () => void;
+    doubleSized?: boolean;
+}
+
+const CalculatorButton = ({ label, color = Colors.darkGray, blackText = false, onPress, doubleSized = false }: Props) => {
+
+
+    return (
+        <Pressable style={({ pressed }) => ({
+            ...globalStyles.button,
+            backgroundColor: color,
+            opacity: pressed ? 0.8 : 1,
+            width: doubleSized ? 180 : 80
+        })}
+            onPress={() => {
+                Haptics.selectionAsync();
+                onPress()
+            }}
+
+        >
+            <Text style={{ ...globalStyles.buttonText, color: blackText ? 'black' : 'white' }}>
+                {label}
+            </Text>
+        </Pressable>
+    )
+}
+
+export default CalculatorButton
